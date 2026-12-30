@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup | SietchGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><b class="brand"><i></i>SietchGuard</b><span>Setup</span><button id="logout" class="ghost">Log out</button></header>
+  <main class="narrow">
+    <a href="admin.html">&larr; Back to control room</a>
+    <button id="sample">Load sample data</button>
+    <section class="card"><h2>1. Tap a place on the map</h2><div id="map"></div><p id="picked">Nothing selected</p>
+      <button id="depot">Set as water depot</button></section>
+    <section class="card"><h2>2. Add a colony at that place</h2>
+      <label>Name <input id="cname"></label>
+      <label>Number of people <input id="population" type="number" min="1"></label>
+      <label>Tank size (litres) <input id="capacity" type="number" min="1"></label>
+      <label>Water in tank now (litres) <input id="stock" type="number" min="0"></label>
+      <label>Water used per day (litres) <input id="daily" type="number" min="1"></label>
+      <button class="primary" id="addColony">Save colony</button></section>
+    <section class="card"><h2>3. Add a tanker</h2>
+      <label>Vehicle number <input id="tname"></label>
+      <label>Tanker size (litres) <input id="tcap" type="number" min="1"></label>
+      <button class="primary" id="addTanker">Save tanker</button></section>
+    <section class="card"><h2>Saved (use these IDs in Clerk)</h2><ul id="saved"></ul></section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script type="module" src="js/setup.js"></script>
+</body>
+</html>

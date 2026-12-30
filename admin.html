@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control room | SietchGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><b class="brand"><i></i>SietchGuard</b><span>Control room</span><button id="logout" class="ghost">Log out</button></header>
+  <main>
+    <section class="stats">
+      <div class="card"><b id="urgent" class="red">0</b><small>Colonies need water now</small></div>
+      <div class="card"><b id="active">0</b><small>Deliveries in progress</small></div>
+      <div class="card"><b id="problems" class="yellow">0</b><small>Problems reported</small></div>
+    </section>
+    <h2>Who needs water first?</h2>
+    <section class="cards" id="colonies"></section>
+    <section class="card"><h2>Map</h2><div id="map"></div></section>
+    <section class="card"><h2>Problems</h2><ul id="alerts"></ul></section>
+    <section class="card"><h2>Tanker reliability</h2><ul id="trust"></ul></section>
+    <section class="row"><a class="button" href="setup.html">Manage colonies and tankers</a><button id="verify">Check records</button></section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

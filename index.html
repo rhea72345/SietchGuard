@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | SietchGuard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="login">
+    <section class="hero">
+      <b class="brand"><i></i>SietchGuard</b>
+      <h1>Every drop,<br>accounted for.</h1>
+      <p>Know who needs water first, send the tanker, and let the community confirm it arrived.</p>
+      <ul><li>Predict shortages</li><li>Deliver by road</li><li>Verify together</li></ul>
+    </section>
+    <section>
+      <form class="card" id="form">
+        <h2>Welcome back</h2>
+        <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <input id="code" inputmode="numeric" placeholder="Code sent to your email" hidden>
+        <button class="primary" id="go">Log in</button>
+        <p id="error" role="alert"></p>
+      </form>
+      <div class="card demo">
+        <h3>Just exploring? Tap a demo account</h3>
+        <p>Password for all: <b>water123</b></p>
+        <div id="accounts"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driver | SietchGuard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><b class="brand"><i></i>SietchGuard</b><span>Driver</span><button id="logout" class="ghost">Log out</button></header>
+  <main class="narrow">
+    <ol class="steps" id="steps"><li>Before readings</li><li>Fill tank</li><li>Enter code</li></ol>
+    <section class="card"><h2 id="task">Loading...</h2><p id="hint"></p><div id="map"></div></section>
+    <section class="card" id="form">
+      <label>Litres you delivered <input id="claimed" type="number" min="1"></label>
+      <label>4-digit code from a resident <input id="otp" inputmode="numeric" maxlength="4"></label>
+      <button class="primary" id="confirm">Confirm delivery</button>
+    </section>
+    <p id="message" role="status"></p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script type="module" src="js/driver.js"></script>
+</body>
+</html>
