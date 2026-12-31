@@ -36,8 +36,7 @@ function render() {
   if (task?.id === shownId && task) return;
   shownId = task?.id;
   layer.clearLayers();
-  if (!task) { $('task').textContent = 'No delivery for you right now'; return; }
-
+  if (!task) { $('task').textContent = 'No delivery yet. A task appears here when the control room sends your tanker.'; return; }
   const colony = state.colonies.find(c => c.id === task.colonyId);
   const tanker = state.tankers.find(t => t.id === task.tankerId);
   $('task').textContent = `${colony.name} | finding route...`;

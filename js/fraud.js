@@ -25,12 +25,13 @@ export function chainOf(deliveries) {
 }
 
 export async function verifyChain(deliveries) {
+  const chain = chainOf(deliveries);
+  if (!chain.length) return 'No completed deliveries to check yet';
   let prev = 'START';
-  for (const d of chainOf(deliveries)) {
-    if (d.prevHash !== prev || d.hash !== await makeHash(d, prev)) {
-      return `Record ${d.id} has been changed`;
-    }
+  for (const d of chain) {
+    if (d.prevHash !== prev) return `Broken link before record ${d.id}: a record may be missing or reordered`;
+    if (d.hash !== await makeHash(d, prev)) return `Record ${d.id} was edited after it was saved`;
     prev = d.hash;
   }
-  return 'All records are intact';
+  return `All ${chain.length} records are intact`;
 }

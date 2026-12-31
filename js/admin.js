@@ -1,5 +1,5 @@
 import { subscribe, update, ONLINE } from './firebase.js';
-import { hoursLeft, liveStock, priority, statusOf, currentTemperature, STATUS_TEXT } from './predict.js';
+import { hoursLeft, liveStock, priority, scoreParts, statusOf, currentTemperature, STATUS_TEXT } from './predict.js';
 import { verifyChain } from './fraud.js';
 import { count, trustScore } from './verify.js';
 
@@ -25,7 +25,7 @@ function render() {
   const maxPop = Math.max(...state.colonies.map(c => c.population));
   const list = state.colonies.map(c => {
     const hours = hoursLeft(c, temp);
-    return { ...c, hours, level: statusOf(hours), score: priority(c, temp, maxPop) };
+    return { ...c, hours, level: statusOf(hours), score: priority(c, temp, maxPop), parts: scoreParts(c, temp, maxPop) };
   }).sort((a, b) => b.score - a.score);
 
   $('urgent').textContent = list.filter(c => c.level === 'red').length;
@@ -51,9 +51,21 @@ function render() {
         action = `<select id="t-${c.id}">${options}</select><button class="primary" data-colony="${c.id}">Send tanker</button>`;
       }
       return `<div class="card"><h2>${c.name}</h2><span class="badge ${c.level}">${STATUS_TEXT[c.level]}</span>
-        <p>Water left for about <b>${Math.round(c.hours)} hours</b></p>${action}</div>`;
+        <p>Water left for about <b>${Math.round(c.hours)} hours</b></p><p><small>Priority ${c.score}/100 = urgency ${c.parts.urgency} + people ${c.parts.people}</small></p>${action}</div>`;
     }).join('') || '<p>No colonies yet. Add them in setup.</p>';
   }
+
+  const done = state.deliveries.filter(d => d.status !== 'onway');
+  const sum = list => list.reduce((total, value) => total + value, 0);
+  const hoursAdded = sum(done.map(d => {
+    const colony = state.colonies.find(c => c.id === d.colonyId);
+    return colony?.avgUse ? d.received / colony.avgUse : 0;
+  }));
+  $('impact').innerHTML = done.length ? `
+    <li>${done.filter(d => d.status === 'verified').length} of ${done.length} deliveries verified</li>
+    <li>${sum(done.map(d => d.received))} L confirmed by residents</li>
+    <li>${sum(done.map(d => Math.max(0, d.claimed - d.received)))} L claimed but not confirmed</li>
+    <li>About ${Math.round(hoursAdded)} hours of water supply added</li>` : '<li>Results appear after the first delivery.</li>';
 
   $('trust').innerHTML = state.tankers.map(t => {
     const score = trustScore(state.deliveries, t.id);
@@ -77,7 +89,7 @@ $('colonies').addEventListener('click', e => {
   });
 });
 
-$('verify').onclick = async () => alert(await verifyChain(state.deliveries));
+$('verify').onclick = async () => ($('chain').textContent = await verifyChain(state.deliveries));
 
 async function loadWeather() {
   if (!state.depot || Date.now() - weatherAt < 1800000) return;

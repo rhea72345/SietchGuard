@@ -22,7 +22,7 @@ function nextStep() {
   const delivery = state?.deliveries.find(d => d.status === 'onway');
   if (!delivery) {
     return state?.deliveries.length
-      ? ['admin@sietch.demo', 'See the result on the Admin screen']
+            ? ['admin@sietch.demo', 'Delivery complete. See Impact on Admin, or press Restart to try again']
       : ['admin@sietch.demo', 'As Admin, send a tanker to Colony A'];
   }
   const missing = phase => [1, 2, 3].find(n => delivery.readings?.[phase]?.['resident' + n] === undefined);
